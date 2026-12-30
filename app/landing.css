@@ -1,0 +1,232 @@
+/*
+ * Styles for the landing-only pieces (header actions, hero with form, footer).
+ * Colours, fonts, buttons and every reused section come from globals.css, which is
+ * shared with the main website; keep new rules here so the two stay easy to compare.
+ */
+
+/* ----- Header --------------------------------------------------------------- */
+
+.lp-navigation > nav {
+  align-self: center;
+  margin-inline: auto;
+  gap: clamp(16px, 2vw, 30px);
+  font-size: 15px;
+}
+.site-header-overlay .lp-navigation > .nav-whatsapp {
+  border-color: rgb(255 255 255 / 0.55);
+  background: transparent;
+  color: #fff;
+}
+.site-header-overlay .lp-navigation > .nav-whatsapp:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.lp-book {
+  flex-shrink: 0;
+  min-height: 42px;
+  padding-inline: 20px;
+  font-size: 13px;
+  background: #ffe6d0;
+  color: var(--navy);
+}
+.lp-book:hover {
+  background: #fff;
+}
+
+/* ----- Hero ----------------------------------------------------------------- */
+
+.hero.lp-hero {
+  display: block;
+  height: auto;
+  min-height: min(100svh, 920px);
+  padding: calc(var(--overlay-header-height) + 56px) 0 72px;
+  text-align: left;
+}
+/* Darkens the video towards the text side so the headline stays readable. */
+.lp-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgb(14 28 45 / 0.86) 0%, rgb(14 28 45 / 0.62) 55%, rgb(14 28 45 / 0.4) 100%);
+}
+.lp-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 440px);
+  align-items: center;
+  gap: clamp(32px, 5vw, 88px);
+}
+.lp-hero .hero-content {
+  margin: 0;
+}
+.lp-hero .eyebrow {
+  color: #b6cde5;
+}
+.lp-hero h1 {
+  font-size: clamp(42px, 5.4vw, 78px);
+  margin-bottom: 20px;
+}
+.lp-hero-intro {
+  max-width: 56ch;
+  margin-bottom: 30px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.86);
+}
+.lp-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px clamp(24px, 3vw, 44px);
+  margin: 0 0 34px;
+}
+.lp-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.lp-stats dt {
+  font-size: 13px;
+  color: #b6cde5;
+}
+.lp-stats dd {
+  margin: 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 38px;
+  line-height: 1.1;
+  color: #ffe6d0;
+}
+.lp-hero .actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+/* The booking form shown in the page (the same form also opens as a dialog). */
+.lp-form {
+  padding: clamp(22px, 2.6vw, 36px);
+  border-radius: 24px;
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 24px 60px rgb(10 28 46 / 28%);
+}
+.lp-form h2 {
+  margin-bottom: 18px;
+  font-size: 34px;
+  line-height: 1.1;
+}
+.lp-form .button {
+  width: 100%;
+}
+.lp-form > p[role="status"] {
+  font-size: 17px;
+}
+
+.hero.lp-not-found {
+  display: flex;
+  align-items: center;
+  min-height: 80svh;
+}
+
+/* ----- Closing call to action ------------------------------------------------ */
+
+.category-cta-card h2 em {
+  color: #b6cde5;
+}
+
+/* ----- Footer ---------------------------------------------------------------- */
+
+.lp-footer {
+  padding: 64px 0 28px;
+  background: var(--navy);
+  color: #c9d6e3;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.lp-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+.lp-footer .brand {
+  margin-bottom: 16px;
+}
+.lp-footer .brand img {
+  width: 180px;
+}
+.lp-footer h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffe6d0;
+}
+.lp-footer-grid > div > a:not(.brand) {
+  display: block;
+  width: fit-content;
+}
+.lp-footer a:not(.brand):hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lp-footer-grid > div:first-child p {
+  max-width: 44ch;
+}
+.lp-footer-bottom {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid #35506d;
+  font-size: 13px;
+  color: #a9bccf;
+}
+
+/* ----- Smaller screens ------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .lp-navigation > .nav-whatsapp {
+    margin-left: auto;
+  }
+  .lp-navigation .brand {
+    margin-right: 0;
+  }
+}
+@media (max-width: 900px) {
+  .hero.lp-hero {
+    padding: calc(var(--overlay-header-height) + 32px) 0 56px;
+  }
+  .lp-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  /* The fixed bar at the bottom already offers Call and WhatsApp. */
+  .lp-navigation > .nav-whatsapp {
+    display: none;
+  }
+  .lp-book {
+    margin-left: auto;
+    min-height: 40px;
+    padding-inline: 16px;
+  }
+  .hero.lp-hero {
+    min-height: 0;
+    padding: calc(var(--overlay-header-height) + 28px) 0 40px;
+    align-items: stretch;
+  }
+  .lp-hero h1 {
+    font-size: clamp(38px, 11vw, 46px);
+  }
+  .lp-hero-intro {
+    font-size: 16px;
+  }
+  .lp-stats dd {
+    font-size: 30px;
+  }
+  .lp-footer {
+    padding-top: 44px;
+  }
+  .lp-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
